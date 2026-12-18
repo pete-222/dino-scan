@@ -14,12 +14,24 @@
 
   <main>
     <section class="panel">
-      <label class="drop" id="dropzone">
-        <input type="file" id="fileInput" accept="image/*" capture="environment">
-        <span id="dropText">Tap to take or choose a photo</span>
-        <img id="preview" alt="" hidden>
-      </label>
-      <button id="scanBtn" class="btn" disabled>Scan it!</button>
+      <div class="camera" id="cameraPanel" hidden>
+        <video id="cameraVideo" autoplay playsinline muted></video>
+        <div class="actions">
+          <button id="snapBtn" class="btn" type="button">Take photo</button>
+          <button id="cancelCamBtn" class="btn btn-alt" type="button">Cancel</button>
+        </div>
+      </div>
+      <div id="pickPanel">
+        <label class="drop" id="dropzone">
+          <input type="file" id="fileInput" accept="image/*">
+          <span id="dropText">Tap to choose a photo</span>
+          <img id="preview" alt="" hidden>
+        </label>
+        <div class="actions">
+          <button id="cameraBtn" class="btn btn-alt" type="button" hidden>📷 Use camera</button>
+          <button id="scanBtn" class="btn" disabled>Scan it!</button>
+        </div>
+      </div>
       <p id="status" class="status" role="status"></p>
     </section>
 

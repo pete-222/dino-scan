@@ -37,10 +37,9 @@ async function loadModel() {
   }
 }
 
-fileInput.addEventListener("change", () => {
-  const file = fileInput.files[0];
-  if (!file) return;
-  const url = URL.createObjectURL(file);
+// Show a chosen or captured photo (given as an object URL) ready to scan.
+let currentUrl = null;
+function setPhoto(url) {
   const img = new Image();
   img.onload = () => {
     imageEl = img;
@@ -50,9 +49,79 @@ fileInput.addEventListener("change", () => {
     result.hidden = true;
     scanBtn.disabled = !model;
     setStatus(model ? "" : "Model still loading…");
+    if (currentUrl && currentUrl !== url) URL.revokeObjectURL(currentUrl);
+    currentUrl = url;
   };
   img.src = url;
+}
+
+fileInput.addEventListener("change", () => {
+  const file = fileInput.files[0];
+  if (!file) return;
+  setPhoto(URL.createObjectURL(file));
 });
+
+// In-app camera: live viewfinder, then grab a frame as the photo.
+const cameraPanel = $("cameraPanel");
+const pickPanel = $("pickPanel");
+const cameraVideo = $("cameraVideo");
+const cameraBtn = $("cameraBtn");
+let stream = null;
+
+function closeCamera() {
+  if (stream) stream.getTracks().forEach((t) => t.stop());
+  stream = null;
+  cameraVideo.srcObject = null;
+  cameraPanel.hidden = true;
+  pickPanel.hidden = false;
+}
+
+async function openCamera() {
+  setStatus("Starting the camera…");
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: "environment" } },
+      audio: false,
+    });
+    cameraVideo.srcObject = stream;
+    pickPanel.hidden = true;
+    cameraPanel.hidden = false;
+    await cameraVideo.play().catch(() => {});
+    setStatus("");
+  } catch (err) {
+    console.error(err);
+    closeCamera();
+    setStatus(err && err.name === "NotAllowedError"
+      ? "Camera permission was blocked. Allow it in your browser, or choose a photo instead."
+      : "Couldn't start the camera. Choose a photo instead.");
+  }
+}
+
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  cameraBtn.hidden = false;
+  cameraBtn.addEventListener("click", openCamera);
+}
+
+$("cancelCamBtn").addEventListener("click", closeCamera);
+
+$("snapBtn").addEventListener("click", () => {
+  const w = cameraVideo.videoWidth;
+  const h = cameraVideo.videoHeight;
+  if (!w || !h) { setStatus("The camera isn't ready yet. Try again in a moment."); return; }
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  canvas.getContext("2d").drawImage(cameraVideo, 0, 0, w, h);
+  canvas.toBlob((blob) => {
+    closeCamera();
+    if (!blob) { setStatus("Couldn't capture that photo. Try again."); return; }
+    setPhoto(URL.createObjectURL(blob));
+  }, "image/jpeg", 0.92);
+});
+
+// Release the camera if the page is hidden or closed.
+document.addEventListener("visibilitychange", () => { if (document.hidden && stream) closeCamera(); });
+window.addEventListener("pagehide", closeCamera);
 
 scanBtn.addEventListener("click", async () => {
   if (!model || !imageEl) return;

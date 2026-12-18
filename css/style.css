@@ -93,6 +93,25 @@ main {
 .btn:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
 .btn:disabled { background: #bbb; cursor: not-allowed; }
 
+.btn-alt { background: var(--sky); }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1rem;
+}
+
+.camera video {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border: 3px solid var(--sky);
+  border-radius: 18px;
+  background: #000;
+}
+
 .status { min-height: 1.4em; font-style: italic; margin: 0.8rem 0 0; }
 
 .icon-wrap {
