@@ -1,11 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Pterosaur">
-  <rect width="200" height="200" rx="28" fill="#ffd166"/>
-  <path d="M100 100 Q60 40 14 56 Q44 72 60 90 Q34 92 20 110 Q56 110 80 112 Z" fill="#ef476f"/>
-  <path d="M100 100 Q140 40 186 56 Q156 72 140 90 Q166 92 180 110 Q144 110 120 112 Z" fill="#ef476f"/>
-  <path d="M90 104 Q100 92 112 104 Q110 124 100 130 Q90 124 90 104 Z" fill="#ef476f"/>
-  <path d="M104 98 Q122 90 136 84 Q142 82 146 88 Q140 92 130 96 Q118 102 108 108 Z" fill="#ef476f"/>
-  <path d="M140 84 Q158 74 160 60 Q150 70 136 78 Z" fill="#073b4c"/>
-  <circle cx="142" cy="90" r="3" fill="#fff"/><circle cx="143" cy="90" r="1.4" fill="#222"/>
-  <path d="M96 130 L92 146 L98 140 L100 150 L104 138 Z" fill="#ef476f"/>
-  <text x="100" y="190" font-family="Arial Black, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#073b4c">PTEROSAUR</text>
+<defs><clipPath id="r"><rect width="200" height="200" rx="28"/></clipPath></defs>
+<g clip-path="url(#r)">
+<rect width="200" height="200" fill="#ffd166"/>
+<circle cx="164" cy="40" r="28" fill="#ffe29a"/><circle cx="164" cy="40" r="17" fill="#fff0bf"/>
+<path d="M-10 166 Q45 148 100 160 Q158 172 210 156 V210 H-10 Z" fill="#06d6a0" opacity=".4"/>
+<path d="M-10 182 Q60 170 120 181 Q170 190 210 177 V210 H-10 Z" fill="#06d6a0" opacity=".65"/>
+</g>
+<ellipse cx="100" cy="176" rx="40" ry="5" fill="#073b4c" opacity=".15"/>
+<g fill="#073b4c" stroke="#073b4c" stroke-width="9" stroke-linejoin="round">
+<path d="M92 98 L58 62 L10 44 Q22 60 18 72 Q32 74 34 88 Q48 90 52 102 Q66 104 68 116 Q82 118 92 112 Z"/>
+<g transform="translate(200 0) scale(-1 1)">
+<path d="M92 98 L58 62 L10 44 Q22 60 18 72 Q32 74 34 88 Q48 90 52 102 Q66 104 68 116 Q82 118 92 112 Z"/>
+</g>
+<path d="M86 96 Q100 84 114 96 Q120 126 100 156 Q80 126 86 96 Z"/>
+<path d="M95 150 L100 172 L105 150 Z"/>
+<path d="M91 92 Q88 68 100 36 Q112 68 109 92 Z"/>
+<path d="M94 60 L100 20 L106 60 Z"/>
+<path d="M100 80 Q104 92 100 98 Q96 92 100 80 Z"/>
+</g>
+<path d="M92 98 L58 62 L10 44 Q22 60 18 72 Q32 74 34 88 Q48 90 52 102 Q66 104 68 116 Q82 118 92 112 Z" fill="#cdb0f2" stroke="#073b4c" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M58 62 L18 72 M58 62 L34 88 M58 62 L52 102 M58 62 L68 116" fill="none" stroke="#7a52b3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M92 98 L58 62" fill="none" stroke="#7a52b3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+<g transform="translate(200 0) scale(-1 1)">
+<path d="M92 98 L58 62 L10 44 Q22 60 18 72 Q32 74 34 88 Q48 90 52 102 Q66 104 68 116 Q82 118 92 112 Z" fill="#cdb0f2" stroke="#073b4c" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M58 62 L18 72 M58 62 L34 88 M58 62 L52 102 M58 62 L68 116" fill="none" stroke="#7a52b3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<path d="M92 98 L58 62" fill="none" stroke="#7a52b3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="1"/>
+</g>
+<path d="M86 96 Q100 84 114 96 Q120 126 100 156 Q80 126 86 96 Z" fill="#9b72cf" stroke="#073b4c" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M95 150 L100 172 L105 150 Z" fill="#7a52b3" stroke="#073b4c" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M91 92 Q88 68 100 36 Q112 68 109 92 Z" fill="#9b72cf" stroke="#073b4c" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M94 60 L100 20 L106 60 Z" fill="#ffa62b" stroke="#073b4c" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M100 80 Q104 92 100 98 Q96 92 100 80 Z" fill="#ef476f" stroke="#073b4c" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M95 104 Q100 112 105 104 M96 118 Q100 124 104 118" fill="none" stroke="#e8d9fb" stroke-width="3" stroke-linecap="round"/>
+<circle cx="94.5" cy="72" r="4.6" fill="#fff" stroke="#073b4c" stroke-width="2.2"/><circle cx="105.5" cy="72" r="4.6" fill="#fff" stroke="#073b4c" stroke-width="2.2"/>
+<circle cx="95" cy="72.5" r="2.4" fill="#073b4c"/><circle cx="105" cy="72.5" r="2.4" fill="#073b4c"/>
 </svg>

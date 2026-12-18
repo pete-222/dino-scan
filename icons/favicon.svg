@@ -1,10 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="17 28 150 150">
-  <rect x="17" y="28" width="150" height="150" rx="30" fill="#ffd166"/>
-  <path d="M60 120 Q55 90 85 85 L120 80 Q140 40 150 50 Q160 58 150 70 L140 85 Q150 95 140 110 L130 130 L110 150 L90 150 Z" fill="#ef476f"/>
-  <path d="M120 80 Q140 40 150 50 Q160 58 150 70 L138 84 Z" fill="#ef476f"/>
-  <circle cx="142" cy="60" r="6" fill="#fff"/><circle cx="143" cy="60" r="3" fill="#222"/>
-  <path d="M146 72 L156 74 L146 78 Z" fill="#fff"/>
-  <path d="M110 150 L112 166 L120 166 L118 150 Z" fill="#ef476f"/>
-  <path d="M84 150 L86 166 L94 166 L92 150 Z" fill="#ef476f"/>
-  <path d="M52 120 Q30 128 24 140 Q40 136 56 130 Z" fill="#ef476f"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="104 32 96 96">
+<defs><clipPath id="r"><rect x="104" y="32" width="96" height="96" rx="22"/></clipPath></defs>
+<g clip-path="url(#r)">
+<rect x="104" y="32" width="96" height="96" fill="#ffd166"/>
+<circle cx="190" cy="40" r="22" fill="#ffe29a"/>
+<g fill="#073b4c" stroke="#073b4c" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M62 112 Q58 80 98 74 Q134 70 142 100 Q144 130 126 142 L84 144 Q62 140 62 112 Z"/>
+<path d="M116 90 Q116 54 144 44 Q170 38 186 52 Q194 62 184 70 L150 74 Q146 90 132 100 Z"/>
+<path d="M148 74 L180 80 Q184 88 172 91 L152 90 Z"/>
+</g>
+<path d="M62 112 Q58 80 98 74 Q134 70 142 100 Q144 130 126 142 L84 144 Q62 140 62 112 Z" fill="#ef476f" stroke="#073b4c" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M148 74 L180 80 Q184 88 172 91 L152 90 Z" fill="#c42f58" stroke="#073b4c" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M116 90 Q116 54 144 44 Q170 38 186 52 Q194 62 184 70 L150 74 Q146 90 132 100 Z" fill="#ef476f" stroke="#073b4c" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M150 70 L184 68 L180 80 L152 82 Z" fill="#7a1034"/>
+<path d="M156 72 L160 79 L164 72 Z M166 71 L170 78 L174 71 Z M176 70 L179 76 L182 70 Z" fill="#fff" stroke="#073b4c" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="155" cy="57" r="8" fill="#fff" stroke="#073b4c" stroke-width="3"/><circle cx="157" cy="58" r="4.4" fill="#073b4c"/><circle cx="158.6" cy="55.2" r="1.7" fill="#fff"/>
+<path d="M145 48 Q155 42 166 50" fill="none" stroke="#073b4c" stroke-width="4" stroke-linecap="round"/>
+</g>
 </svg>
