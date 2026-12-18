@@ -114,6 +114,21 @@ main {
 
 .status { min-height: 1.4em; font-style: italic; margin: 0.8rem 0 0; }
 
+.spinner {
+  width: 44px;
+  height: 44px;
+  margin: 1rem auto 0;
+  border: 6px solid var(--sun);
+  border-top-color: var(--coral);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+/* While busy, don't let the photo be swapped under the scan. */
+.busy .drop, .busy #cameraBtn { pointer-events: none; opacity: 0.6; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
 .icon-wrap {
   width: 200px;
   height: 200px;
@@ -161,4 +176,6 @@ footer a { color: var(--sky); }
 
 @media (prefers-reduced-motion: reduce) {
   .icon-wrap { animation: none; }
+  .spinner { animation: pulse 1.2s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
 }

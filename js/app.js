@@ -23,17 +23,66 @@ const result = $("result");
 let model = null;
 let imageEl = null;
 
+const spinner = $("spinner");
+const SCAN_MESSAGES = [
+  "Sniffing out the species…",
+  "Counting the teeth…",
+  "Measuring the claws…",
+  "Checking the footprints…",
+  "Almost there…",
+];
+let busyTimer = null;
+
 function setStatus(msg) { statusEl.textContent = msg; }
 
-async function loadModel() {
+// Show a spinner and cycle through messages while work is in progress.
+// Turning it off leaves the status text alone, so callers can set a result or error.
+function setBusy(on, messages = []) {
+  clearInterval(busyTimer);
+  document.body.classList.toggle("busy", on);
+  spinner.hidden = !on;
+  if (!on) return;
+  let i = 0;
+  setStatus(messages[0] || "");
+  if (messages.length > 1) {
+    busyTimer = setInterval(() => setStatus(messages[++i % messages.length]), 1600);
+  }
+}
+
+// Give the browser a chance to paint the spinner before heavy work blocks the page.
+function nextPaint() {
+  return new Promise((resolve) => {
+    requestAnimationFrame(() => setTimeout(resolve, 0));
+    setTimeout(resolve, 150); // fallback: animation frames pause in hidden tabs
+  });
+}
+
+// Run one blank prediction so the first real scan isn't the slow one.
+async function warmUp(m) {
   try {
-    setStatus("Waking up the dino brain…");
-    model = await tf.loadLayersModel(MODEL_URL);
+    const x = tf.zeros([1, IMG_SIZE, IMG_SIZE, 3]);
+    const y = m.predict(x);
+    await y.data();
+    x.dispose();
+    y.dispose();
+  } catch (err) {
+    console.warn("Warm-up failed", err);
+  }
+}
+
+async function loadModel() {
+  setBusy(true, ["Waking up the dino brain…"]);
+  try {
+    const loaded = await tf.loadLayersModel(MODEL_URL);
+    await warmUp(loaded);
+    model = loaded;
     setStatus("");
     if (imageEl) scanBtn.disabled = false;
   } catch (err) {
     console.error(err);
     setStatus("Couldn't load the model yet. Check the model folder is in place.");
+  } finally {
+    setBusy(false);
   }
 }
 
@@ -123,24 +172,38 @@ $("snapBtn").addEventListener("click", () => {
 document.addEventListener("visibilitychange", () => { if (document.hidden && stream) closeCamera(); });
 window.addEventListener("pagehide", closeCamera);
 
-scanBtn.addEventListener("click", async () => {
-  if (!model || !imageEl) return;
-  scanBtn.disabled = true;
-  setStatus("Sniffing out the species…");
+async function classify(img) {
+  const input = tf.tidy(() => tf.browser.fromPixels(img)
+    .resizeBilinear([IMG_SIZE, IMG_SIZE])
+    .toFloat()
+    .expandDims(0));
   try {
-    const probs = tf.tidy(() => {
-      const input = tf.browser.fromPixels(imageEl)
-        .resizeBilinear([IMG_SIZE, IMG_SIZE])
-        .toFloat()
-        .expandDims(0);
-      return model.predict(input).dataSync();
-    });
-    showResult(Array.from(probs));
+    const out = model.predict(input);
+    const probs = await out.data();
+    out.dispose();
+    return Array.from(probs);
+  } finally {
+    input.dispose();
+  }
+}
+
+let scanning = false;
+scanBtn.addEventListener("click", async () => {
+  if (!model || !imageEl || scanning) return;
+  scanning = true;
+  scanBtn.disabled = true;
+  result.hidden = true;
+  setBusy(true, SCAN_MESSAGES);
+  try {
+    await nextPaint();
+    showResult(await classify(imageEl));
     setStatus("");
   } catch (err) {
     console.error(err);
     setStatus("Something went wrong scanning that photo. Try another one.");
   } finally {
+    setBusy(false);
+    scanning = false;
     scanBtn.disabled = false;
   }
 });
