@@ -10,7 +10,7 @@ Read PLAN.md for the overall plan. This file covers where things stand and what 
 
 ## Next steps
 1. Done: `model/tfjs/` is converted and loads in the browser. The steps and known failures are in `training/CONVERT.md`. Don't use the SavedModel command from older notes; it fails. Don't change the classes.
-2. Partly done: the model loads (`training/check_model.html`), and the result card and top-three list render at phone width (checked with a made-up result, not a photo). Still to do: serve locally (`python3 -m http.server 8000`), open http://localhost:8000, and check that a real photo scans. The app loads TF.js from a CDN, so internet access is needed.
+2. Done: the model loads, a real photo scan of one test image per species gives the correct species for all five, and the result card and top-three list render at phone width. The scan check used the sample test images (kept out of the repo) and headless Edge. The app loads TF.js from a CDN, so internet access is needed.
 3. Done: all five icons render in headless Edge and none look broken. The T. rex is the weakest (small arms), but it's recognisable.
 4. Commit and push to `main`.
 
