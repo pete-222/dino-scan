@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Triceratops">
+  <rect width="200" height="200" rx="28" fill="#ffd166"/>
+  <ellipse cx="100" cy="158" rx="72" ry="10" fill="#06d6a0" opacity=".35"/>
+  <path d="M40 80 Q48 60 80 62 L130 62 Q150 64 150 90 L150 130 Q140 140 110 140 L60 140 Q40 130 40 110 Z" fill="#118ab2"/>
+  <path d="M148 70 Q178 58 184 80 Q176 96 150 96 Z" fill="#ffffff" stroke="#073b4c" stroke-width="3"/>
+  <path d="M162 74 L186 52 L172 82 Z" fill="#ffffff"/>
+  <path d="M168 82 L190 88 L172 92 Z" fill="#ffffff"/>
+  <circle cx="158" cy="84" r="4" fill="#222"/>
+  <path d="M60 140 L60 160 L70 160 L70 140 Z M110 140 L110 160 L120 160 L120 140 Z" fill="#118ab2"/>
+  <path d="M40 92 Q28 96 30 110 Q40 108 46 100 Z" fill="#118ab2"/>
+  <path d="M50 110 L58 116 L50 118 Z" fill="#ffffff"/>
+  <text x="100" y="190" font-family="Arial Black, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#073b4c">TRICERATOPS</text>
+</svg>

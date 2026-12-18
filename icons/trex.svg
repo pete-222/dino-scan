@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="T. rex">
+  <rect width="200" height="200" rx="28" fill="#ffd166"/>
+  <ellipse cx="100" cy="150" rx="70" ry="12" fill="#06d6a0" opacity=".35"/>
+  <path d="M60 120 Q55 90 85 85 L120 80 Q140 40 150 50 Q160 58 150 70 L140 85 Q150 95 140 110 L130 130 L110 150 L90 150 Z" fill="#ef476f"/>
+  <path d="M120 80 Q140 40 150 50 Q160 58 150 70 L138 84 Z" fill="#ef476f"/>
+  <circle cx="142" cy="60" r="5" fill="#fff"/><circle cx="143" cy="60" r="2.5" fill="#222"/>
+  <path d="M146 72 L156 74 L146 78 Z" fill="#fff"/>
+  <path d="M104 96 L110 104 L116 96 Z" fill="#fff"/>
+  <path d="M110 150 L112 166 L120 166 L118 150 Z" fill="#ef476f"/>
+  <path d="M84 150 L86 166 L94 166 L92 150 Z" fill="#ef476f"/>
+  <path d="M130 120 L142 128 L134 132 Z" fill="#ef476f"/>
+  <path d="M52 120 Q30 128 24 140 Q40 136 56 130 Z" fill="#ef476f"/>
+  <text x="100" y="190" font-family="Arial Black, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#073b4c">T. REX</text>
+</svg>

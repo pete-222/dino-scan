@@ -11,8 +11,8 @@ A funky, single-page web app. The user takes or uploads a photo of a dinosaur, t
 
 ## Scope for v1
 
-- About five well-known species: T. rex, Stegosaurus, Triceratops, Velociraptor, Brachiosaurus.
-- One flat cartoon SVG icon per species.
+- Five classes, matching the Roboflow dataset: T. rex, Triceratops, Brontosaurus, Ankylosaurus, and Pterosaur. The pterosaur is a flying reptile rather than a dinosaur; it's kept as a close-enough class.
+- One flat cartoon SVG icon per class.
 - A classifier trained on openly licensed dinosaur photos.
 
 ## Architecture
@@ -29,6 +29,27 @@ A funky, single-page web app. The user takes or uploads a photo of a dinosaur, t
 - Photos of models, toys, and museum reconstructions are allowed, but they are recorded in the sources file so the mix is visible.
 - Keep a held-out split for evaluation. Report the confusion matrix.
 
+### Candidate sources
+
+Licences were checked from search results and must be re-verified per file before use.
+
+| Source | Content | Licence | Notes |
+| --- | --- | --- | --- |
+| Roboflow Universe: "Dinosaurs Multi Label Image Classification" (gryffindor) | Labelled photos: ankylosaurus, brontosaurus, pterodactyl, trex | CC BY 4.0 | Pre-split train/valid/test (about 70/20/10). Small (about 200 images). |
+| Roboflow Universe: "Dinosaur classification" (dinosaur-classification) | Classes: Brachiosaurus, Pteranodon, Triceratops, Tyrannosaurus | CC BY 4.0 | No images or trained model published on the page (0 images, 0 model versions). See investigation below. |
+| Wikimedia Commons | Broad mix of dinosaur photos, skeletons and illustrations | Mostly CC BY, CC BY-SA, GFDL or public domain; check each file | Blocked from the sandbox. Attribution required. |
+| Flickr Commons | Museum and library photos tagged "dinosaur" (e.g. Library of Congress) | Not confirmed; check each item | Blocked or unverified from the sandbox. |
+| Hugging Face `bigdata-pw/Dinosaurs` | Dinosaur drawings with metadata | ODC-By | Illustrations rather than photos; useful only as a reference. |
+| Zenodo, University of Utah illustrations | Traced skeleton illustrations (Stegosaurus and others) | CC BY-NC 4.0 | Non-commercial only; illustrations, not photos. Avoid for training. |
+| PhyloPic | Silhouettes and illustrations | Mixed CC and public domain | Useful for icon reference, not photo training. |
+
+### Roboflow "Dinosaur classification" check
+
+- No trained model is published on the project page: 0 model versions, 0 dataset versions and 0 images.
+- Its hosted API is a general detection model that takes the class names as text prompts. It was not trained on this dataset.
+- The page is inconsistent: it is labelled as classification but describes a detection API, and its heading names three dinosaurs while the class list has four.
+- Conclusion: it does not provide a trained recogniser for us to use. It is at most a labelling reference.
+
 ## Milestones
 
 1. **Repo setup.** This plan, a README, and a `.gitignore`.
@@ -40,9 +61,9 @@ A funky, single-page web app. The user takes or uploads a photo of a dinosaur, t
 
 ## Open questions
 
-- Where the training photos come from. The sandbox currently blocks Wikimedia Commons and Kaggle, so this needs a decision (see chat).
-- Which five species to use.
+- Where the training photos come from. The sandbox blocks Wikimedia Commons and Kaggle, so the Roboflow CC BY 4.0 sets or user-supplied photos are the realistic options (see candidate sources).
 - Whether to add a "not a dinosaur" class, so that photos of other animals are rejected.
+- Dataset zip: waiting for the Roboflow download to be uploaded so it can be unpacked into `dataset/`.
 
 ## Known limits
 

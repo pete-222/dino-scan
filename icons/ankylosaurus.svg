@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Ankylosaurus">
+  <rect width="200" height="200" rx="28" fill="#ffd166"/>
+  <ellipse cx="100" cy="158" rx="74" ry="10" fill="#06d6a0" opacity=".35"/>
+  <path d="M36 120 Q40 92 80 90 L140 90 Q166 94 164 124 Q160 144 130 144 L60 144 Q36 142 36 120 Z" fill="#8d6e63"/>
+  <path d="M58 92 L64 80 L70 92 Z M80 90 L86 78 L92 90 Z M102 90 L108 78 L114 90 Z M124 90 L130 78 L136 90 Z" fill="#5d4037"/>
+  <path d="M150 104 Q160 98 168 92 Q174 96 170 112 L160 118 Z" fill="#8d6e63"/>
+  <path d="M166 92 L178 84 L174 98 Z" fill="#5d4037"/>
+  <path d="M40 112 Q24 110 22 120 Q30 126 42 122 Z" fill="#8d6e63"/>
+  <path d="M36 128 Q24 130 22 136 Q30 140 40 136 Z" fill="#8d6e63"/>
+  <path d="M56 140 L56 160 L68 160 L68 140 Z M124 140 L124 160 L136 160 L136 140 Z" fill="#8d6e63"/>
+  <path d="M120 88 L120 90" stroke="#5d4037" stroke-width="2"/>
+  <path d="M40 98 Q52 84 60 96 L58 100 Z" fill="#8d6e63"/>
+  <circle cx="46" cy="98" r="3" fill="#fff"/><circle cx="46.5" cy="98" r="1.4" fill="#222"/>
+  <rect x="60" y="112" width="8" height="6" fill="#ffd166" opacity=".6"/>
+  <text x="100" y="190" font-family="Arial Black, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#073b4c">ANKYLOSAURUS</text>
+</svg>

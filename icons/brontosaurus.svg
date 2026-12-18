@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Brontosaurus">
+  <rect width="200" height="200" rx="28" fill="#ffd166"/>
+  <ellipse cx="100" cy="160" rx="75" ry="10" fill="#06d6a0" opacity=".35"/>
+  <path d="M30 130 Q40 110 80 112 L130 116 Q160 118 168 140 Q160 150 120 150 L60 150 Q34 150 30 130 Z" fill="#06d6a0"/>
+  <path d="M90 118 Q96 70 112 40 Q122 26 130 32 Q128 44 122 60 Q116 90 120 118 Z" fill="#06d6a0"/>
+  <ellipse cx="128" cy="36" rx="16" ry="11" fill="#06d6a0"/>
+  <circle cx="134" cy="33" r="3.5" fill="#fff"/><circle cx="135" cy="33" r="1.6" fill="#222"/>
+  <path d="M142 38 Q150 40 144 44 Z" fill="#073b4c"/>
+  <path d="M60 150 L58 170 L68 170 L70 150 Z M120 150 L118 170 L128 170 L130 150 Z" fill="#06d6a0"/>
+  <path d="M30 128 Q14 124 12 110 Q24 116 34 122 Z" fill="#06d6a0"/>
+  <path d="M60 128 L100 130 L100 136 L60 134 Z" fill="#00b38a" opacity=".5"/>
+  <text x="100" y="190" font-family="Arial Black, Arial, sans-serif" font-size="13" text-anchor="middle" fill="#073b4c">BRONTOSAURUS</text>
+</svg>

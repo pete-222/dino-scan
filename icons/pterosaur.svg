@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Pterosaur">
+  <rect width="200" height="200" rx="28" fill="#ffd166"/>
+  <path d="M100 100 Q60 40 14 56 Q44 72 60 90 Q34 92 20 110 Q56 110 80 112 Z" fill="#ef476f"/>
+  <path d="M100 100 Q140 40 186 56 Q156 72 140 90 Q166 92 180 110 Q144 110 120 112 Z" fill="#ef476f"/>
+  <path d="M90 104 Q100 92 112 104 Q110 124 100 130 Q90 124 90 104 Z" fill="#ef476f"/>
+  <path d="M104 98 Q122 90 136 84 Q142 82 146 88 Q140 92 130 96 Q118 102 108 108 Z" fill="#ef476f"/>
+  <path d="M140 84 Q158 74 160 60 Q150 70 136 78 Z" fill="#073b4c"/>
+  <circle cx="142" cy="90" r="3" fill="#fff"/><circle cx="143" cy="90" r="1.4" fill="#222"/>
+  <path d="M96 130 L92 146 L98 140 L100 150 L104 138 Z" fill="#ef476f"/>
+  <text x="100" y="190" font-family="Arial Black, Arial, sans-serif" font-size="14" text-anchor="middle" fill="#073b4c">PTEROSAUR</text>
+</svg>
