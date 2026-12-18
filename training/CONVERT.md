@@ -4,7 +4,7 @@ This turns `model/dino_classifier.keras` into `model/tfjs/`, the layers-format
 model the app loads with `tf.loadLayersModel`. Run it whenever the Keras model
 is retrained.
 
-The route below is the one that works. The SavedModel route in HANDOFF.md
+The route below is the one that works. The obvious SavedModel route
 (`--input_format=tf_saved_model`) fails inside the converter, and a `.keras`
 file can't be passed to the converter directly, so the steps go through a
 Keras 2 `.h5` copy.
