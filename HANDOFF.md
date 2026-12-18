@@ -9,11 +9,8 @@ Read PLAN.md for the overall plan. This file covers where things stand and what 
 - Model: `model/dino_classifier.keras` and `model/saved_model/`. Classes in order: ankylosaurus, brontosaurus, pterodactyl, trex, triceratops. Test accuracy 100% on 30 images, a small sample.
 
 ## Next steps
-1. Convert the SavedModel to TF.js:
-   `pip install tensorflowjs`
-   `tensorflowjs_converter --input_format=tf_saved_model model/saved_model model/tfjs`
-   If a layer fails, likely the augmentation layers, export an inference-only model without them. Don't change the classes.
-2. Serve locally (`python3 -m http.server 8000`), open http://localhost:8000, and check that the model loads, a photo scans, and the result card and top-three list render. The app loads TF.js from a CDN, so internet access is needed.
+1. Done: `model/tfjs/` is converted and loads in the browser. The steps and known failures are in `training/CONVERT.md`. Don't use the SavedModel command from older notes; it fails. Don't change the classes.
+2. Serve locally (`python3 -m http.server 8000`), open http://localhost:8000, and check that a photo scans and the result card and top-three list render. The model load has been checked (`training/check_model.html`). The app loads TF.js from a CDN, so internet access is needed.
 3. Check each icon rendered and fix any that look broken.
 4. Commit and push to `main`.
 

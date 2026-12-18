@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><body><pre id="out">pending</pre>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script>
+(async () => {
+  const out = document.getElementById("out");
+  const log = (s) => { out.textContent += "\n" + s; };
+  out.textContent = "";
+  try {
+    const model = await tf.loadLayersModel("../model/tfjs/model.json");
+    log("LOADED layers=" + model.layers.length + " inputShape=" + JSON.stringify(model.inputs[0].shape));
+    const x = tf.randomUniform([1, 224, 224, 3], 0, 255);
+    const y = model.predict(x);
+    const p = await y.data();
+    log("PREDICT shape=" + JSON.stringify(y.shape) + " probs=" + Array.from(p).map(v => v.toFixed(4)).join(","));
+    log("SUM=" + Array.from(p).reduce((a, b) => a + b, 0).toFixed(4));
+    log("RESULT=OK");
+  } catch (e) {
+    log("ERROR " + (e && e.message ? e.message : e));
+    log("RESULT=FAIL");
+  }
+})();
+</script></body></html>
